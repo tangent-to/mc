@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Type definitions and `help()`.** `scripts/docs.mjs` emits TypeScript
+  declarations from the JSDoc, then `llms.txt` and `llms-full.txt`, which ship
+  in the package; `help(name)` returns an export's documentation, and
+  `help()` the overview and a line per export. The subpath
+  `@tangent.to/mc/persistence` gets its declarations from the same pass.
+
 - **Rank-normalized convergence diagnostics** (Vehtari et al. 2021, *Bayesian
   Analysis* 16:667-718), the ones Stan and ArviZ report: `rhat(chains)`, the
   rank-normalized split-R̂ (the larger of its bulk and folded versions), and

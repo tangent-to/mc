@@ -206,3 +206,6 @@ export default {
   diagnostics,
   plot
 };
+
+export { help } from './help.js';
+export { version } from './version.js';

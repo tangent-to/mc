@@ -50,9 +50,9 @@ on npm before the next: grad, then proba (pinning the new grad), then mc
 
 ## Notes
 
-- Version lives in exactly two files, kept in lockstep: `package.json` (source of
-  truth) and `deno.json` (synced by `scripts/sync-version.mjs`). There is no
-  `jsr.json`; `deno publish` reads `deno.json`.
+- Version lives in three files, kept in lockstep: `package.json` (source of
+  truth), `deno.json` and `src/version.js` (both written by
+  `scripts/sync-version.mjs`). There is no `jsr.json`; `deno publish` reads `deno.json`.
 - To dry-run JSR locally: `npm run jsr:publish:dry-run`.
 - The JSR job disables Deno's 24-hour dependency cooldown (`deno cache
   --minimum-dependency-age=0`) so this package can be released the same day as an

@@ -3,11 +3,12 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@tangent.to/grad@0.3",
-        "npm:@tangent.to/proba@0.2",
+        "npm:@tangent.to/grad@0.5.0",
+        "npm:@tangent.to/proba@0.2.4",
         "npm:esbuild@~0.25.11",
         "npm:typedoc-plugin-markdown@^4.4.0",
         "npm:typedoc@0.28",
+        "npm:typescript@^6.0.3",
         "npm:vitest@^1.6.0"
       ]
     }

@@ -329,27 +329,24 @@ export class NUTS {
    * `nWarmup` and `thin` positional arguments are ignored in favour of the
    * object's fields.
    *
+   * With `chains > 1`, the model is serialized and sampled on one worker per
+   * chain: the call returns a Promise of `{ trace, byChain, chains,
+   * acceptanceRates, seeds, parallel, parallelReason }`, pooled and per chain.
+   * With one chain, or the positional form, it returns the trace synchronously.
+   *
    * @param {Model} model - The probabilistic model
    * @param {Object} initialValues - Initial parameter values
-   * @param {Object|number} [nSamples=1000] - Number of samples, or an options object
-   * @param {number} [nSamples.nSamples=1000] - Number of samples (options-object form)
-   * @param {number} [nSamples.nWarmup=500] - Number of warmup samples for step-size adaptation (options-object form)
-   * @param {number} [nSamples.burnIn] - Alias for `nWarmup`; used only when `nWarmup` is not given (options-object form)
-   * @param {number} [nSamples.thin=1] - Thinning interval (options-object form)
-   * @param {number} [nWarmup=500] - Number of warmup samples for step-size adaptation (positional form)
+   * @param {number|{nSamples?: number, nWarmup?: number, burnIn?: number, thin?: number, chains?: number, verbose?: boolean, quiet?: boolean}} [nSamples=1000] - Number of samples, or an options object
+   * @param {number} [nWarmup=500] - Warmup samples for step-size adaptation (positional form)
    * @param {number} [thin=1] - Thinning interval (positional form)
-   * @returns {Object} Trace object with samples and diagnostics
+   * @returns {Object|Promise<Object>} Trace, or a Promise of the pooled and per-chain results when `chains > 1`
    *
    * @example
    * nuts.sample(model, { mu: 0 }, 1000, 500, 1)
    * @example
    * nuts.sample(model, { mu: 0 }, { nSamples: 1000, nWarmup: 500, thin: 1 })
-   */
-  /**
-   * `sample(model, init, { chains: 4, ... })` runs four chains and returns a
-   * Promise of `{ trace, byChain, chains, acceptanceRates, seeds, parallel,
-   * parallelReason }`, pooled and per chain. With one chain, or the positional
-   * form, it returns the trace synchronously as before.
+   * @example
+   * const fit = await nuts.sample(model, { mu: 0 }, { chains: 4 })
    */
   sample(userModel, userInitialValues, nSamples = 1000, nWarmup = 500, thin = 1) {
     // Several chains: hand the model over as data and let the runtime decide

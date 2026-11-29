@@ -1,12 +1,11 @@
-# @tangent/mc - JavaScript Markov Chain Monte Carlo
+# tangent/mc
 
-A PyMC-inspired probabilistic programming library for Bayesian inference in JavaScript. Runs on plain numbers and arrays, with exact gradients for the samplers that need them.
+A PyMC-inspired library for Bayesian inference in JavaScript. Models use
+Float64 arithmetic, with exact gradients for HMC and NUTS where the model
+provides a differentiable log density. Use `mc.ops` to build a custom
+potential with the same Grad instance as the sampler.
 
-## Overview
-
-MC brings the power of Bayesian statistical modeling to JavaScript, providing an intuitive API similar to PyMC for defining probabilistic models as Directed Acyclic Graphs (DAGs) and performing inference using Markov Chain Monte Carlo methods.
-
-### API conventions
+## API conventions
 
 MC follows the same API conventions as its sibling data-science package [`@tangent.to/ds`](https://github.com/tangent-to/ds):
 
@@ -14,7 +13,7 @@ MC follows the same API conventions as its sibling data-science package [`@tange
 - **Options-object constructors.** Every configurable class accepts a single options object in addition to positional arguments, e.g. `new Normal({ mean: 0, sd: 1 })` or `new MetropolisHastings({ proposalStd: 0.5 })`. Positional forms continue to work.
 - **Introspection.** Distributions and samplers expose `getParams()`.
 
-### Key Features
+### Sampling and diagnostics
 
 - **PyMC-like DAG structure**: Define models by connecting distributions in a directed acyclic graph
 - **Observed variables**: `model.observe(name, (v) => new Normal(mean(v), v.sigma), data)` derives the likelihood, and its exact gradient, from the distribution
@@ -29,6 +28,10 @@ MC follows the same API conventions as its sibling data-science package [`@tange
 - **Browser compatible**: Run in Node.js or in the browser (including ObservableHQ)
 
 ## Installation
+
+The npm package includes TypeScript declarations and the generated API
+reference in `llms.txt` and `llms-full.txt`. From a notebook,
+`await help('Model')` shows how to define and sample a model.
 
 `@tangent.to/mc` ships a single browser-first build, so the fastest way to run it is a
 direct ESM import from a CDN - no install and no build step. It is also on npm and JSR

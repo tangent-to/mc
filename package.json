@@ -1,6 +1,6 @@
 {
   "name": "@tangent.to/mc",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "description": "JavaScript Markov Chain Monte Carlo - A PyMC-inspired probabilistic programming library for Bayesian inference in JavaScript",
   "type": "module",
   "main": "./dist/index.js",
@@ -8,20 +8,27 @@
   "browser": "./dist/index.js",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./persistence": "./src/utils/persistence.js"
+    "./persistence": {
+      "types": "./types/utils/persistence.d.ts",
+      "default": "./src/utils/persistence.js"
+    }
   },
   "files": [
     "src",
     "dist",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "types",
+    "llms.txt",
+    "llms-full.txt"
   ],
   "scripts": {
-    "prepare": "npm run build:browser",
+    "prepare": "npm run build:browser && npm run build:docs",
     "build:browser": "esbuild src/index.js --bundle --platform=browser --format=esm --target=es2020 --outfile=dist/index.js --sourcemap --minify --keep-names --external:@tangent.to/*",
     "watch": "esbuild src/index.js --bundle --platform=browser --format=esm --target=es2020 --outfile=dist/index.js --sourcemap --keep-names --watch --external:@tangent.to/*",
     "jsr:publish": "deno publish --allow-dirty",
@@ -37,7 +44,8 @@
     "prepublishOnly": "npm run test:run",
     "test:run": "vitest run",
     "deno:check": "deno check src/index.js",
-    "version": "node scripts/sync-version.mjs && git add deno.json"
+    "version": "node scripts/sync-version.mjs && git add deno.json src/version.js",
+    "build:docs": "node scripts/docs.mjs"
   },
   "keywords": [
     "bayesian",
@@ -59,7 +67,8 @@
     "esbuild": "^0.25.11",
     "typedoc": "^0.28.0",
     "typedoc-plugin-markdown": "^4.4.0",
-    "vitest": "^1.6.0"
+    "vitest": "^1.6.0",
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=16.0.0"
@@ -77,7 +86,8 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "@tangent.to/grad": "0.3.1",
-    "@tangent.to/proba": "0.2.2"
-  }
+    "@tangent.to/grad": "0.5.0",
+    "@tangent.to/proba": "0.2.4"
+  },
+  "types": "./types/index.d.ts"
 }

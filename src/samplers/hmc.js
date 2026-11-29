@@ -124,21 +124,24 @@ export class HamiltonianMC {
    * `burnIn` and `thin` positional arguments are ignored in favour of the
    * object's fields.
    *
+   * With `chains > 1`, the model is serialized and sampled on one worker per
+   * chain: the call returns a Promise of `{ trace, byChain, chains,
+   * acceptanceRates, seeds, parallel, parallelReason }`, pooled and per chain.
+   * With one chain, or the positional form, it returns the trace synchronously.
+   *
    * @param {Model} model - The probabilistic model
    * @param {Object} initialValues - Initial parameter values
-   * @param {Object|number} [nSamples=1000] - Number of samples, or an options object
-   * @param {number} [nSamples.nSamples=1000] - Number of samples (options-object form)
-   * @param {number} [nSamples.burnIn=500] - Number of burn-in samples to discard (options-object form)
-   * @param {number} [nSamples.nWarmup] - Alias for `burnIn` (the name used by `sampleChains`); takes precedence when both are given (options-object form)
-   * @param {number} [nSamples.thin=1] - Thinning interval (options-object form)
-   * @param {number} [burnIn=500] - Number of burn-in samples to discard (positional form)
+   * @param {number|{nSamples?: number, burnIn?: number, nWarmup?: number, thin?: number, chains?: number, verbose?: boolean}} [nSamples=1000] - Number of samples, or an options object
+   * @param {number} [burnIn=500] - Burn-in samples to discard (positional form)
    * @param {number} [thin=1] - Thinning interval (positional form)
-   * @returns {Object} Trace object with samples and diagnostics
+   * @returns {Object|Promise<Object>} Trace, or a Promise of the pooled and per-chain results when `chains > 1`
    *
    * @example
    * hmc.sample(model, { mu: 0 }, 1000, 500, 1)
    * @example
    * hmc.sample(model, { mu: 0 }, { nSamples: 1000, burnIn: 500, thin: 1 })
+   * @example
+   * const fit = await hmc.sample(model, { mu: 0 }, { chains: 4 })
    */
   sample(userModel, userInitialValues, nSamples = 1000, burnIn = 500, thin = 1) {
     if (isOptions(nSamples) && nSamples.chains > 1) {

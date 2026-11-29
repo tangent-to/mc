@@ -140,3 +140,7 @@ vite.config.ts.timestamp-*
 
 # Generated API documentation (produced by scripts/generate-docs.js)
 docs/api/
+
+/types/
+/llms.txt
+/llms-full.txt
