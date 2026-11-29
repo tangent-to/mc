@@ -64,11 +64,12 @@
   "author": "Essi Parent",
   "license": "GPL-3.0",
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "esbuild": "^0.25.11",
     "typedoc": "^0.28.0",
     "typedoc-plugin-markdown": "^4.4.0",
-    "vitest": "^1.6.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^1.6.0"
   },
   "engines": {
     "node": ">=16.0.0"
