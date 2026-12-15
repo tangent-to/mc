@@ -88,7 +88,7 @@
   },
   "dependencies": {
     "@tangent.to/grad": "0.5.0",
-    "@tangent.to/proba": "0.2.4"
+    "@tangent.to/proba": "0.2.5"
   },
   "types": "./types/index.d.ts"
 }
